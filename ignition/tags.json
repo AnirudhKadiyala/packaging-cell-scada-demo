@@ -1,0 +1,163 @@
+{
+  "name": "",
+  "tagType": "Provider",
+  "tags": [
+    {
+      "name": "Packaging_Cell",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "name": "Line01",
+          "tagType": "UdtInstance",
+          "tags": [
+            {
+              "name": "Cycle_Time_ms",
+              "tagType": "AtomicTag"
+            },
+            {
+              "name": "Reset_Cmd",
+              "tagType": "AtomicTag"
+            },
+            {
+              "name": "Hold_Cmd",
+              "tagType": "AtomicTag"
+            },
+            {
+              "name": "Start_Cmd",
+              "tagType": "AtomicTag"
+            },
+            {
+              "name": "Fault_Code",
+              "tagType": "AtomicTag"
+            },
+            {
+              "name": "Reject_Count",
+              "tagType": "AtomicTag"
+            },
+            {
+              "name": "Part_Count",
+              "tagType": "AtomicTag"
+            },
+            {
+              "name": "Ideal_Cycle_ms",
+              "tagType": "AtomicTag"
+            },
+            {
+              "name": "Fault_Inject",
+              "tagType": "AtomicTag"
+            },
+            {
+              "name": "State",
+              "tagType": "AtomicTag"
+            },
+            {
+              "name": "Stop_Cmd",
+              "tagType": "AtomicTag"
+            }
+          ],
+          "typeId": "Line"
+        }
+      ]
+    },
+    {
+      "name": "_types_",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "name": "Line",
+          "tagType": "UdtType",
+          "tags": [
+            {
+              "dataType": "Boolean",
+              "name": "Stop_Cmd",
+              "opcItemPath": "[OpenPLC_Cell]1.C2",
+              "opcServer": "Ignition OPC UA Server",
+              "tagType": "AtomicTag",
+              "valueSource": "opc"
+            },
+            {
+              "dataType": "Boolean",
+              "name": "Reset_Cmd",
+              "opcItemPath": "[OpenPLC_Cell]1.C4",
+              "opcServer": "Ignition OPC UA Server",
+              "tagType": "AtomicTag",
+              "valueSource": "opc"
+            },
+            {
+              "dataType": "Boolean",
+              "name": "Hold_Cmd",
+              "opcItemPath": "[OpenPLC_Cell]1.C3",
+              "opcServer": "Ignition OPC UA Server",
+              "tagType": "AtomicTag",
+              "valueSource": "opc"
+            },
+            {
+              "dataType": "Int2",
+              "name": "Part_Count",
+              "opcItemPath": "[OpenPLC_Cell]1.HR2",
+              "opcServer": "Ignition OPC UA Server",
+              "tagType": "AtomicTag",
+              "valueSource": "opc"
+            },
+            {
+              "dataType": "Int2",
+              "name": "Fault_Code",
+              "opcItemPath": "[OpenPLC_Cell]1.HR5",
+              "opcServer": "Ignition OPC UA Server",
+              "tagType": "AtomicTag",
+              "valueSource": "opc"
+            },
+            {
+              "dataType": "Int2",
+              "name": "State",
+              "opcItemPath": "[OpenPLC_Cell]1.HR1",
+              "opcServer": "Ignition OPC UA Server",
+              "tagType": "AtomicTag",
+              "valueSource": "opc"
+            },
+            {
+              "dataType": "Boolean",
+              "name": "Fault_Inject",
+              "opcItemPath": "[OpenPLC_Cell]1.C5",
+              "opcServer": "Ignition OPC UA Server",
+              "tagType": "AtomicTag",
+              "valueSource": "opc"
+            },
+            {
+              "dataType": "Boolean",
+              "name": "Start_Cmd",
+              "opcItemPath": "[OpenPLC_Cell]1.C1",
+              "opcServer": "Ignition OPC UA Server",
+              "tagType": "AtomicTag",
+              "valueSource": "opc"
+            },
+            {
+              "dataType": "Int2",
+              "name": "Ideal_Cycle_ms",
+              "opcItemPath": "[OpenPLC_Cell]1.HR6",
+              "opcServer": "Ignition OPC UA Server",
+              "tagType": "AtomicTag",
+              "valueSource": "opc"
+            },
+            {
+              "dataType": "Int2",
+              "name": "Reject_Count",
+              "opcItemPath": "[OpenPLC_Cell]1.HR3",
+              "opcServer": "Ignition OPC UA Server",
+              "tagType": "AtomicTag",
+              "valueSource": "opc"
+            },
+            {
+              "dataType": "Int2",
+              "name": "Cycle_Time_ms",
+              "opcItemPath": "[OpenPLC_Cell]1.HR4",
+              "opcServer": "Ignition OPC UA Server",
+              "tagType": "AtomicTag",
+              "valueSource": "opc"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
