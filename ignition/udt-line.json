@@ -12,6 +12,8 @@
     },
     {
       "dataType": "Int2",
+      "historyEnabled": true,
+      "historyProvider": "Sample_SQLite_Database",
       "name": "Reject_Count",
       "opcItemPath": "[OpenPLC_Cell]1.HR3",
       "opcServer": "Ignition OPC UA Server",
@@ -88,6 +90,8 @@
         }
       ],
       "dataType": "Int2",
+      "historyEnabled": true,
+      "historyProvider": "Sample_SQLite_Database",
       "name": "State",
       "opcItemPath": "[OpenPLC_Cell]1.HR1",
       "opcServer": "Ignition OPC UA Server",
@@ -96,6 +100,8 @@
     },
     {
       "dataType": "Int2",
+      "historyEnabled": true,
+      "historyProvider": "Sample_SQLite_Database",
       "name": "Part_Count",
       "opcItemPath": "[OpenPLC_Cell]1.HR2",
       "opcServer": "Ignition OPC UA Server",
