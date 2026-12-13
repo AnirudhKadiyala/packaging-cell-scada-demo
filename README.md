@@ -25,12 +25,12 @@ A simulated packaging cell controlled by a soft PLC and monitored from an Igniti
 ```
 [Simulated process in PLC logic]
             |
-     [OpenPLC Runtime v4] <--- Modbus TCP (port 502) ---> [Ignition gateway]
-            ^                                               |-- Vision operator screen
-            |                                               |-- Alarm pipeline
-   OpenPLC Editor v4                                        |-- Tag historian (planned)
-                                                            |-- SQL database (planned)
-                                                            |-- Python scripting (planned)
+ [OpenPLC Runtime v4, in Docker] <--- Modbus TCP (port 502) ---> [Ignition gateway]
+            ^                                                    |-- Vision operator screen
+            | HTTPS (port 8443)                                  |-- Alarm pipeline
+   OpenPLC Editor v4                                             |-- Tag historian (planned)
+                                                                 |-- SQL database (planned)
+                                                                 |-- Python scripting (planned)
 ```
 
 ## State model
@@ -119,7 +119,7 @@ media/      Screenshots and demo video
 
 *Fill in as the build stabilizes:*
 
-1. Start OpenPLC Runtime v4 and connect to it from OpenPLC Editor v4.
+1. Start the OpenPLC Runtime v4 Docker container (ports 8443 and 502 published), then connect to it from OpenPLC Editor v4 at 127.0.0.1:8443.
 2. Upload the program from `plc/`, enable the Modbus server, and run.
 3. In Ignition, add a Modbus TCP device named `OpenPLC_Cell` pointing at the runtime on port 502, import the UDT from `ignition/udt-line.json`, and create the `Line01` instance.
 4. Import the project export from `ignition/` to get the operator screen.
