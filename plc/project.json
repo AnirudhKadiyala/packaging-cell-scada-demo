@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "name": "Packaging_Cell_v1",
+    "type": "plc-project"
+  },
+  "data": {
+    "dataTypes": [],
+    "globalVariableLists": [],
+    "pous": [],
+    "configuration": {
+      "resource": {
+        "tasks": [
+          {
+            "name": "task0",
+            "triggering": "Cyclic",
+            "interval": "T#20ms",
+            "priority": 1
+          }
+        ],
+        "instances": [
+          {
+            "name": "instance0",
+            "task": "task0",
+            "program": "main"
+          }
+        ],
+        "globalVariables": []
+      }
+    },
+    "libraries": [],
+    "debugVariables": {
+      "pous": {
+        "main": [
+          "Start_Cmd",
+          "Stop_Cmd",
+          "Hold_Cmd",
+          "Reset_Cmd",
+          "Fault_Inject",
+          "State",
+          "Part_Count",
+          "Reject_Count",
+          "Cycle_Time_ms",
+          "Fault_Code",
+          "Ideal_Cycle_ms",
+          "Start_Timer_ms",
+          "Cycle_Timer_ms",
+          "Sim_Step"
+        ]
+      }
+    }
+  }
+}
