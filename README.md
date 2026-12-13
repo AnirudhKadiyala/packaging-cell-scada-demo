@@ -1,18 +1,24 @@
 # Packaging-Cell SCADA Demo
 
-A simulated packaging cell controlled by a soft PLC and monitored from an Ignition SCADA gateway. Built to practice real integration work end to end: PLC logic, industrial communications, tag architecture, alarming, historian trends, an operator screen, and commissioning-style documentation.
+A simulated packaging cell controlled by a soft PLC and monitored from an Ignition SCADA gateway. Built to practice real integration work end to end: PLC logic, industrial communications, tag architecture, alarming, an operator screen, and commissioning-style documentation.
 
-**Status:** in progress. The PLC logic, Modbus connection, and Ignition tag layer are working. Alarms, history, and the operator screen are being built next.
+**Status:** in progress. Working end to end today: PLC logic, Modbus link, Ignition tag layer, alarms, and an operator screen. Historian trends and SQL downtime logging are next.
 
-![Line01 live in Ignition](media/ignition-tag-browser-line01-live.png)
-
-*Replace the file name above with your actual screenshot name in `media/`.*
+![Operator screen showing the line running](media/vision-state-running.png)
 
 ## What it does
 
 - A PLC program simulates a packaging line (infeed, station, reject gate, outfeed) with five PackML-style states, part counting, about 5% simulated rejects, and an injectable fault.
 - Ignition reads and writes the PLC over Modbus TCP through a reusable `Line` template (UDT), so adding another line means adding another instance.
-- Planned on top: alarm pipeline, historian trends, a Perspective operator screen, SQL downtime logging, and an OEE (Overall Equipment Effectiveness) calculation.
+- An operator screen (Ignition Vision) shows a color-coded state banner, live part and reject counts, an alarm table, Start / Hold / Stop / Reset buttons, and a fault-injection switch.
+- Faults latch: after a fault the line stays Aborted until an operator presses Reset, as in a real machine.
+- Planned on top: historian trends, SQL downtime logging, and an OEE (Overall Equipment Effectiveness) calculation.
+
+## Screenshots
+
+| Running | Held, alarm raised | Aborted, alarm raised |
+| --- | --- | --- |
+| ![Running](media/vision-state-running.png) | ![Held too long alarm](media/vision-alarm-held-too-long.png) | ![Aborted alarm](media/vision-alarm-aborted.png) |
 
 ## Architecture
 
@@ -20,11 +26,11 @@ A simulated packaging cell controlled by a soft PLC and monitored from an Igniti
 [Simulated process in PLC logic]
             |
      [OpenPLC Runtime v4] <--- Modbus TCP (port 502) ---> [Ignition gateway]
-            ^                                               |-- Perspective HMI
-            |                                               |-- Tag historian
-   OpenPLC Editor v4                                        |-- Alarm pipeline
-                                                            |-- SQL database
-                                                            |-- Python scripting
+            ^                                               |-- Vision operator screen
+            |                                               |-- Alarm pipeline
+   OpenPLC Editor v4                                        |-- Tag historian (planned)
+                                                            |-- SQL database (planned)
+                                                            |-- Python scripting (planned)
 ```
 
 ## State model
@@ -59,7 +65,23 @@ The PLC, any simulator, and any future hardware port present this same map, so t
 
 ## Ignition tag structure
 
-Tags live under `Packaging_Cell/Line01`, an instance of the `Line` UDT. The tag export is in [`ignition/tags.json`](ignition/tags.json).
+Tags live under `Packaging_Cell/Line01`, an instance of the `Line` UDT.
+
+- UDT definition, with OPC paths and alarms: [`ignition/udt-line.json`](ignition/udt-line.json)
+- Full Ignition project export (Vision windows and settings): the `.zip` in [`ignition/`](ignition/)
+
+To rebuild: import the UDT, create a folder `Packaging_Cell`, and add an instance named `Line01` of type `Line`.
+
+## Alarms
+
+Alarms are defined on the `State` tag inside the UDT, so every line created from the template inherits them.
+
+| Alarm | Condition | Priority | Notes |
+| --- | --- | --- | --- |
+| Aborted | State = 4 | Critical | Stays active until the fault clears and Reset is pressed |
+| Held_too_Long | State = 3 | Low | 30 second on-delay for demos; a production setting would be about 5 minutes |
+
+Planned: loss of communication with the PLC, and a reject-rate alarm.
 
 ## OEE
 
@@ -72,12 +94,14 @@ Tags live under `Packaging_Cell/Line01`, an instance of the `Line` UDT. The tag 
 
 - [x] PLC logic with five PackML-style states
 - [x] Modbus TCP link and tested two-way control
-- [x] `Line` UDT and `Line01` instance, tag export
-- [ ] Alarms (critical on abort, low on long hold, comms loss, reject rate)
-- [ ] Historian trends
-- [ ] Perspective operator screen with Start, Stop, Hold, Reset
+- [x] `Line` UDT and `Line01` instance, UDT export
+- [x] Alarms: Aborted and Held too long
+- [x] Operator screen in Ignition Vision
+- [ ] Alarms: communication loss and reject rate
+- [ ] Historian trends and trend chart
 - [ ] SQL downtime and count logging, OEE script
 - [ ] Roles, audit log, requirements traceability, executed FAT/SAT
+- [ ] Perspective version of the operator screen
 - [ ] Port of the state machine to Rockwell (Connected Components Workbench, then Studio 5000)
 - [ ] Pump-station node
 
@@ -85,7 +109,7 @@ Tags live under `Packaging_Cell/Line01`, an instance of the `Line` UDT. The tag 
 
 ```
 plc/        OpenPLC project and Structured Text source
-ignition/   Tag export and Ignition project export
+ignition/   UDT export and Ignition project export
 database/   SQL schema
 docs/       Requirements, test procedures, drawings, diagrams
 media/      Screenshots and demo video
@@ -97,18 +121,18 @@ media/      Screenshots and demo video
 
 1. Start OpenPLC Runtime v4 and connect to it from OpenPLC Editor v4.
 2. Upload the program from `plc/`, enable the Modbus server, and run.
-3. In Ignition, add a Modbus TCP device pointing at the runtime on port 502, then import `ignition/tags.json`.
+3. In Ignition, add a Modbus TCP device named `OpenPLC_Cell` pointing at the runtime on port 502, import the UDT from `ignition/udt-line.json`, and create the `Line01` instance.
+4. Import the project export from `ignition/` to get the operator screen.
 
 Ignition runs in trial mode for development, which resets every two hours.
 
 ## Limitations
 
-Simulated process only. No real plant I/O, safety logic, or redundancy. Single gateway.
+Simulated process only. No real plant I/O, safety logic, or redundancy. Single gateway. Counters are 16-bit and wrap past 32,767.
 
 ## Author
 
 Anirudh Kadiyala, MSIT student, building toward controls and SCADA work.
-[LinkedIn](https://www.linkedin.com/) *(replace with your profile link)*
 
 ## License
 
