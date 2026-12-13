@@ -1,0 +1,106 @@
+{
+  "name": "Line",
+  "tagType": "UdtType",
+  "tags": [
+    {
+      "dataType": "Int2",
+      "name": "Cycle_Time_ms",
+      "opcItemPath": "[OpenPLC_Cell]1.HR4",
+      "opcServer": "Ignition OPC UA Server",
+      "tagType": "AtomicTag",
+      "valueSource": "opc"
+    },
+    {
+      "dataType": "Int2",
+      "name": "Reject_Count",
+      "opcItemPath": "[OpenPLC_Cell]1.HR3",
+      "opcServer": "Ignition OPC UA Server",
+      "tagType": "AtomicTag",
+      "valueSource": "opc"
+    },
+    {
+      "dataType": "Boolean",
+      "name": "Start_Cmd",
+      "opcItemPath": "[OpenPLC_Cell]1.C1",
+      "opcServer": "Ignition OPC UA Server",
+      "tagType": "AtomicTag",
+      "valueSource": "opc"
+    },
+    {
+      "dataType": "Boolean",
+      "name": "Stop_Cmd",
+      "opcItemPath": "[OpenPLC_Cell]1.C2",
+      "opcServer": "Ignition OPC UA Server",
+      "tagType": "AtomicTag",
+      "valueSource": "opc"
+    },
+    {
+      "dataType": "Boolean",
+      "name": "Fault_Inject",
+      "opcItemPath": "[OpenPLC_Cell]1.C5",
+      "opcServer": "Ignition OPC UA Server",
+      "tagType": "AtomicTag",
+      "valueSource": "opc"
+    },
+    {
+      "dataType": "Int2",
+      "name": "Ideal_Cycle_ms",
+      "opcItemPath": "[OpenPLC_Cell]1.HR6",
+      "opcServer": "Ignition OPC UA Server",
+      "tagType": "AtomicTag",
+      "valueSource": "opc"
+    },
+    {
+      "dataType": "Int2",
+      "name": "Fault_Code",
+      "opcItemPath": "[OpenPLC_Cell]1.HR5",
+      "opcServer": "Ignition OPC UA Server",
+      "tagType": "AtomicTag",
+      "valueSource": "opc"
+    },
+    {
+      "dataType": "Boolean",
+      "name": "Hold_Cmd",
+      "opcItemPath": "[OpenPLC_Cell]1.C3",
+      "opcServer": "Ignition OPC UA Server",
+      "tagType": "AtomicTag",
+      "valueSource": "opc"
+    },
+    {
+      "dataType": "Boolean",
+      "name": "Reset_Cmd",
+      "opcItemPath": "[OpenPLC_Cell]1.C4",
+      "opcServer": "Ignition OPC UA Server",
+      "tagType": "AtomicTag",
+      "valueSource": "opc"
+    },
+    {
+      "alarms": [
+        {
+          "name": "Aborted",
+          "priority": "Critical",
+          "setpointA": 4.0
+        },
+        {
+          "name": "Held_too_Long",
+          "setpointA": 3.0,
+          "timeOnDelaySeconds": 30.0
+        }
+      ],
+      "dataType": "Int2",
+      "name": "State",
+      "opcItemPath": "[OpenPLC_Cell]1.HR1",
+      "opcServer": "Ignition OPC UA Server",
+      "tagType": "AtomicTag",
+      "valueSource": "opc"
+    },
+    {
+      "dataType": "Int2",
+      "name": "Part_Count",
+      "opcItemPath": "[OpenPLC_Cell]1.HR2",
+      "opcServer": "Ignition OPC UA Server",
+      "tagType": "AtomicTag",
+      "valueSource": "opc"
+    }
+  ]
+}
